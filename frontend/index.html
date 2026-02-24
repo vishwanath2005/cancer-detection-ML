@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermScan | AI Skin Cancer Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DermScan AI</h1>
+            <p>Advanced Dermoscopic Image Classification</p>
+        </header>
+
+        <main>
+            <section class="upload-section card">
+                <h2>Lesion Analysis</h2>
+                <p>Upload a dermoscopic image to classify as Benign or Malignant.</p>
+                
+                <div class="drop-zone" id="drop-zone">
+                    <span class="drop-zone__prompt">Drop image here or click to upload</span>
+                    <input type="file" name="image" id="file-input" class="drop-zone__input" accept="image/*">
+                </div>
+
+                <div id="preview-container" class="hidden">
+                    <img id="image-preview" src="" alt="Preview">
+                    <button id="predict-btn" class="btn-primary">Analyze Image</button>
+                </div>
+
+                <div id="loader" class="hidden">
+                    <div class="spinner"></div>
+                    <p>AI is analyzing...</p>
+                </div>
+            </section>
+
+            <section id="result-section" class="card hidden">
+                <h2>Analysis Result</h2>
+                <div class="result-display">
+                    <div id="prediction-text" class="prediction-label"></div>
+                    <div class="confidence-container">
+                        <span>Confidence:</span>
+                        <div class="progress-bar">
+                            <div id="confidence-fill" class="progress-fill"></div>
+                        </div>
+                        <span id="confidence-value">0%</span>
+                    </div>
+                </div>
+                <button id="reset-btn" class="btn-secondary">New Analysis</button>
+            </section>
+
+            <section class="metrics-section card">
+                <h2>Model Performance</h2>
+                <div id="metrics-content">
+                    <button id="load-metrics-btn" class="btn-outline">View Performance Metrics</button>
+                    <pre id="metrics-display" class="hidden"></pre>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p><strong>Disclaimer:</strong> This tool is for educational purposes only and not for medical diagnosis.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
